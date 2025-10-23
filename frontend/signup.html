@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionAid - Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- Your existing CSS --- */
+    :root {
+      --bg-primary: #021033;
+      --bg-secondary: rgba(2, 16, 51, 0.95);
+      --bg-container: rgba(2, 16, 51, 0.85);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.75);
+      --text-placeholder: rgba(255, 255, 255, 0.5);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(255, 255, 255, 0.1);
+      --input-focus-bg: rgba(255, 255, 255, 0.15);
+      --shadow-color: rgba(0, 0, 0, 0.5);
+      --theme-icon-color: #ffd700;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f4f8;
+      --bg-secondary: rgba(255, 255, 255, 0.95);
+      --bg-container: rgba(255, 255, 255, 0.95);
+      --text-primary: #1a1a1a;
+      --text-secondary: #4a4a4a;
+      --text-placeholder: #999999;
+      --border-color: rgba(0, 0, 0, 0.1);
+      --input-bg: rgba(0, 0, 0, 0.05);
+      --input-focus-bg: rgba(0, 0, 0, 0.08);
+      --shadow-color: rgba(0, 0, 0, 0.15);
+      --theme-icon-color: #1a1a1a;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height:100vh; display:flex; flex-direction:column; transition:0.3s; }
+
+    /* --- header --- */
+    header { position: fixed; top:0; left:0; right:0; background: var(--bg-secondary); backdrop-filter: blur(10px); padding:20px 40px; z-index:100; border-bottom:1px solid var(--border-color); }
+    .header-container { display:flex; justify-content:space-between; align-items:center; max-width:1500px; margin:0 auto; }
+    .logo img { height:58px; width:auto; }
+    nav a { margin-left:24px; color:inherit; text-decoration:none; font-weight:600; }
+    nav a:hover { opacity:0.8; }
+    .main-wrapper { flex:1; display:flex; justify-content:center; align-items:center; padding-top:100px; }
+    .signup-container { background: rgba(2,16,51,0.85); padding:40px 30px; border-radius:16px; box-shadow:0 10px 30px var(--shadow-color); width:100%; max-width:500px; display:flex; flex-direction:column; }
+    .signup-container h2 { text-align:center; margin-bottom:30px; }
+    form { display:flex; flex-direction:column; gap:12px; }
+    label { font-weight:500; margin-bottom:4px; color: var(--text-secondary);}
+    input { padding:12px 15px; border-radius:10px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--text-primary); }
+    button[type="submit"] { padding:12px; background:linear-gradient(180deg,#1e7aff,#0b55d6); color:white; border:none; border-radius:12px; font-weight:600; cursor:pointer; }
+    .links { text-align:center; margin-top:16px; font-size:14px; }
+    .links a { color:#1e7aff; text-decoration:underline; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><img src="image/VisionAid.jpg" alt="VisionAid Logo"></div>
+      <nav>
+        <a href="/">HOME</a>
+        <a href="/about/">ABOUT</a>
+        <a href="/services/">SERVICES</a>
+        <a href="/login/">LOGIN</a>
+        <a href="/signup/">SIGN UP</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <div class="signup-container">
+      <h2>Create a VisionAid Account</h2>
+      <form id="signupForm">
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required
+         onfocus="speak('Enter your username')">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required
+         onfocus="speak('Enter your email')">
+
+        <label for="password1">Password1</label>
+        <input type="password" id="password1" name="password1" placeholder="Enter your password1" required
+         onfocus="speak('Enter your password1')">
+
+        <label for="password2">Password2</label>
+        <input type="password" id="password2" name="password2" placeholder="Enter your password2" required
+         onfocus="speak('Enter your password2')">
+
+        <button type="submit" onfocus="speak('Click to sign up')">Sign Up</button>
+      </form>
+      <div class="links">
+        <p>Already have an account? <a href="/login/" onclick="speak('Going to login page')">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function speak(text) {
+      if (!text) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+
+    const form = document.getElementById('signupForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password1 = document.getElementById('password1').value.trim();
+      const password2 = document.getElementById('password2').value.trim();
+
+      if(password1 !== password2){
+        speak('Passwords do not match');
+        alert('Passwords do not match');
+        return;
+      }
+
+      try{
+        const response = await fetch('/api/auth/registration/', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','X-CSRFToken': '{{ csrf_token }}'},
+          body: JSON.stringify({username, email, password1, password2})
+        });
+
+        const data = await response.json();
+
+        if(response.ok){
+          speak('Account created successfully! Redirecting to login page.');
+          setTimeout(()=>{ window.location.href = '/login/'; }, 1500);
+        }else{
+          let errors='';
+          for(const key in data) errors += `${key}: ${data[key]}\n`;
+          alert(errors);
+          speak('There was an error with your signup.');
+        }
+
+      }catch(err){
+        console.error(err);
+        speak('Failed to signup. Please try again.');
+        alert('Failed to signup. Check console for details.');
+      }
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionAid - About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #021033;
+      --bg-overlay: rgba(2, 16, 51, 0.6);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-muted: rgba(255, 255, 255, 0.8);
+      --accent-primary: #4cc1ff;
+      --accent-secondary: #1e7aff;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --theme-icon-color: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f4f8;
+      --bg-overlay: rgba(255, 255, 255, 0.85);
+      --text-primary: #021033;
+      --text-secondary: #1a2744;
+      --text-muted: #4a5568;
+      --accent-primary: #1e7aff;
+      --accent-secondary: #0b55d6;
+      --border-color: rgba(30, 122, 255, 0.2);
+      --theme-icon-color: #1e7aff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: url('image/home1.jpeg') center/cover;
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body[data-theme="light"] {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 100%);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-primary);
+      opacity: 0.7;
+      z-index: -1;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Header with logo and navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 40px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 15px;
+      opacity: 0.9;
+      transition: opacity 0.2s ease, color 0.3s ease;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--accent-primary);
+    }
+
+    nav a:focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Main content wrapper */
+    .main-wrapper {
+      flex: 1;
+      padding-top: 100px;
+      padding-bottom: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #4cc1ff 0%, #1e7aff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    /* Content Sections */
+    .content-section {
+      background: var(--bg-overlay);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 50px 40px;
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .content-section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(30, 122, 255, 0.15);
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #1e7aff 0%, #0b55d6 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .section-content {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .section-content p {
+      margin-bottom: 20px;
+    }
+
+    .section-content ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .section-content li {
+      padding: 12px 0;
+      padding-left: 32px;
+      position: relative;
+      font-size: 15px;
+    }
+
+    .section-content li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .feature-box {
+      background: rgba(30, 122, 255, 0.1);
+      border: 1px solid rgba(76, 193, 255, 0.2);
+      border-radius: 16px;
+      padding: 30px 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] .feature-box {
+      background: rgba(30, 122, 255, 0.05);
+    }
+
+    .feature-box:hover {
+      background: rgba(30, 122, 255, 0.15);
+      border-color: rgba(76, 193, 255, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .feature-box h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin: 60px 0;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(30, 122, 255, 0.15) 0%, rgba(11, 85, 214, 0.15) 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(76, 193, 255, 0.2);
+      transition: background 0.3s ease;
+    }
+
+    [data-theme="light"] .stat-box {
+      background: linear-gradient(135deg, rgba(30, 122, 255, 0.08) 0%, rgba(11, 85, 214, 0.08) 100%);
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4cc1ff 0%, #1e7aff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Team/Technology Section */
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+      justify-content: center;
+    }
+
+    .tech-badge {
+      background: rgba(30, 122, 255, 0.2);
+      border: 1px solid rgba(76, 193, 255, 0.3);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] .tech-badge {
+      background: rgba(30, 122, 255, 0.1);
+    }
+
+    .tech-badge:hover {
+      background: rgba(30, 122, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* Feedback Form Section */
+    .feedback-form {
+      max-width: 600px;
+      margin: 30px auto 0;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] .form-group input,
+    [data-theme="light"] .form-group textarea {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(30, 122, 255, 0.3);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="light"] .form-group input:focus,
+    [data-theme="light"] .form-group textarea:focus {
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #1e7aff 0%, #0b55d6 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 122, 255, 0.3);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 4px;
+    }
+
+    .feedback-message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback-message.success {
+      background: rgba(72, 187, 120, 0.2);
+      color: #48bb78;
+      border: 1px solid rgba(72, 187, 120, 0.3);
+    }
+
+    .feedback-message.error {
+      background: rgba(245, 101, 101, 0.2);
+      color: #f56565;
+      border: 1px solid rgba(245, 101, 101, 0.3);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-secondary);
+      transform: rotate(15deg);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 4px;
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--theme-icon-color);
+      transition: fill 0.3s ease;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .logo svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-wrapper {
+        gap: 16px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .main-wrapper {
+        padding: 90px 20px 40px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .content-section {
+        padding: 30px 24px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Focus visible */
+    :focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header role="banner">
+    <div class="header-container">
+      <div class="logo">
+        <img src="image/VisionAid.jpg" alt="VisionAid Logo" style="height:58px; width:auto;" />
+      </div>
+
+      <div class="nav-wrapper">
+        <nav role="navigation" aria-label="Main navigation">
+          <a href="/" id="navHome">HOME</a>
+          <a href="/about/" id="navAbout">ABOUT</a>
+          <a href="/services/" id="navServices">SERVICES</a>
+          <a href="/login/" id="navLogin">LOGIN</a>
+          <a href="/signup/" id="navRegister">SIGN UP</a>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1 class="hero-title">VisionAid</h1>
+      <p class="hero-subtitle">AI-Powered Assistive Mobility Tool for Visually Impaired Individuals</p>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        Our Mission
+      </h2>
+      <div class="section-content">
+        <p>VisionAid is dedicated to empowering visually impaired individuals with cutting-edge AI technology that enhances independence, mobility, and quality of life. Our mission is to break down barriers and create a more accessible world through innovative computer vision and artificial intelligence solutions.</p>
+        <p>We believe that technology should be inclusive and accessible to everyone. By leveraging the power of AI-based object detection and real-time audio feedback, we're transforming how visually impaired individuals interact with their environment.</p>
+      </div>
+    </div>
+
+    <!-- Project Statement Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+          </svg>
+        </div>
+        Project Statement
+      </h2>
+      <div class="section-content">
+        <p>This project aims to assist visually impaired individuals by using computer vision and AI to detect and identify objects in real-time. A camera-equipped device (smartphone or glasses) captures the surroundings, processes the video, and provides audio feedback to describe detected objects.</p>
+        <p>Our AI-Based Object Detection system enhances independence and mobility for visually impaired individuals by providing real-time object recognition and audio feedback. Users can navigate safely, avoid obstacles, and identify objects in their surroundings with ease.</p>
+      </div>
+    </div>
+
+    <!-- Key Features Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        Key Features
+      </h2>
+      <div class="section-content">
+        <div class="features-grid">
+          <div class="feature-box">
+            <h4>Real-Time Detection</h4>
+            <p>Instant object recognition and identification using advanced AI algorithms</p>
+          </div>
+          <div class="feature-box">
+            <h4>Audio Feedback</h4>
+            <p>Clear voice descriptions of detected objects and surroundings</p>
+          </div>
+          <div class="feature-box">
+            <h4>Obstacle Avoidance</h4>
+            <p>Alerts and guidance to navigate safely around obstacles</p>
+          </div>
+          <div class="feature-box">
+            <h4>Portable Solution</h4>
+            <p>Works on smartphones and smart glasses for on-the-go assistance</p>
+          </div>
+          <div class="feature-box">
+            <h4>Voice Commands</h4>
+            <p>Hands-free control through natural voice interaction</p>
+          </div>
+          <div class="feature-box">
+            <h4>Text Recognition</h4>
+            <p>OCR technology to read signs, labels, and documents</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Outcomes Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        Project Outcomes
+      </h2>
+      <div class="section-content">
+        <ul>
+          <li>Enhanced independence and mobility for visually impaired users</li>
+          <li>Improved safety through real-time obstacle detection and alerts</li>
+          <li>Better accessibility in both indoor and outdoor environments</li>
+          <li>Increased confidence in navigating unfamiliar spaces</li>
+          <li>Seamless integration with existing assistive technologies</li>
+          <li>Portable and efficient solution that works on everyday devices</li>
+          <li>Improved quality of life through greater autonomy</li>
+          <li>Social inclusion and reduced dependency on others</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Technology Stack Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        Technology Stack
+      </h2>
+      <div class="section-content">
+        <p>VisionAid leverages state-of-the-art technologies to deliver powerful and reliable assistance:</p>
+        <div class="tech-stack">
+          <span class="tech-badge">Computer Vision</span>
+          <span class="tech-badge">Deep Learning</span>
+          <span class="tech-badge">TensorFlow</span>
+          <span class="tech-badge">OpenCV</span>
+          <span class="tech-badge">YOLO Detection</span>
+          <span class="tech-badge">Speech Synthesis</span>
+          <span class="tech-badge">OCR Technology</span>
+          <span class="tech-badge">Real-Time Processing</span>
+          <span class="tech-badge">Mobile AI</span>
+          <span class="tech-badge">Cloud Computing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Stats -->
+    <div class="stats-section">
+      <div class="stat-box">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Detection Accuracy</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">&lt;1s</div>
+        <div class="stat-label">Response Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Availability</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1000+</div>
+        <div class="stat-label">Objects Detected</div>
+      </div>
+    </div>
+
+    <!-- Vision Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        Our Vision
+      </h2>
+      <div class="section-content">
+        <p>We envision a world where visual impairment is no longer a barrier to independence and full participation in society. Through continuous innovation in AI and assistive technology, we aim to create solutions that not only help users navigate their environment but also enrich their daily experiences.</p>
+        <p>VisionAid is more than just a tool—it's a companion that empowers users to explore the world with confidence, safety, and dignity. We are committed to ongoing research and development to ensure our technology remains at the forefront of accessibility innovation.</p>
+      </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="content-section" tabindex="0">
+      <h2 class="section-title">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        Share Your Feedback
+      </h2>
+      <div class="section-content">
+        <p>We value your input and would love to hear about your experience with VisionAid. Your feedback helps us improve and serve you better.</p>
+        
+        <form class="feedback-form" id="feedbackForm" method="POST" action="/api/feedback/">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="feedbackName">Name</label>
+            <input type="text" id="feedbackName" name="name" required aria-required="true" placeholder="Enter your name">
+          </div>
+          
+          <div class="form-group">
+            <label for="feedbackEmail">Email</label>
+            <input type="email" id="feedbackEmail" name="email" required aria-required="true" placeholder="Enter your email">
+          </div>
+          
+          <div class="form-group">
+            <label for="feedbackMessage">Message</label>
+            <textarea id="feedbackMessage" name="message" required aria-required="true" placeholder="Share your thoughts, suggestions, or experiences with VisionAid"></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Feedback</button>
+          
+          <div class="feedback-message" id="feedbackStatus" role="alert" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARIA live region -->
+  <div id="ariaLive" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+    const body = document.body;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    body.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+      speak(`Switched to ${newTheme} theme`);
+    });
+
+    themeToggle.addEventListener('focus', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      speak(`Theme toggle button. Current theme is ${currentTheme}`);
+    });
+
+    function updateThemeIcon(theme) {
+      if (theme === 'light') {
+        // Moon icon for light mode (click to go dark)
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      } else {
+        // Sun icon for dark mode (click to go light)
+        themeIcon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+      }
+    }
+
+    function speak(text) {
+      if (!text) return;
+      
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      window.speechSynthesis.speak(utterance);
+
+      const ariaLive = document.getElementById('ariaLive');
+      if (ariaLive) {
+        ariaLive.textContent = text;
+      }
+    }
+
+    function goToPage(url, message) {
+      playClickSound();
+      speak(message);
+      setTimeout(() => {
+        window.location.href = url;
+      }, 1500);
+    }
+
+    function playClickSound() {
+      const clickSound = new Audio('click.mp3');
+      clickSound.play().catch(err => console.log('Audio play failed:', err));
+    }
+
+    function playHoverSound() {
+      const hoverSound = new Audio('hover.mp3');
+      hoverSound.volume = 0.3;
+      hoverSound.play().catch(err => console.log('Audio play failed:', err));
+    }
+
+    const navHome = document.getElementById('navHome');
+    const navAbout = document.getElementById('navAbout');
+    const navServices = document.getElementById('navServices');
+    const navLogin = document.getElementById('navLogin');
+    const navRegister = document.getElementById('navRegister');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    navHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToPage('/', 'Going to home page');
+    });
+
+    navAbout.addEventListener('click', (e) => {
+      e.preventDefault();
+      speak('Already on about page');
+    });
+
+    navServices.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToPage('/services/', 'Going to services page');
+    });
+
+    navLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToPage('/login/', 'Going to login page');
+    });
+
+    navRegister.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToPage('/signup/', 'Going to signup page');
+    });
+
+    navHome.addEventListener('mouseenter', playHoverSound);
+    navAbout.addEventListener('mouseenter', playHoverSound);
+    navServices.addEventListener('mouseenter', playHoverSound);
+    navLogin.addEventListener('mouseenter', playHoverSound);
+    navRegister.addEventListener('mouseenter', playHoverSound);
+
+    navHome.addEventListener('focus', () => {
+      playHoverSound();
+      speak('Home navigation link');
+    });
+    navAbout.addEventListener('focus', () => {
+      playHoverSound();
+      speak('About navigation link, currently active');
+    });
+    navServices.addEventListener('focus', () => {
+      playHoverSound();
+      speak('Services navigation link');
+    });
+    navLogin.addEventListener('focus', () => {
+      playHoverSound();
+      speak('Login navigation link');
+    });
+    navRegister.addEventListener('focus', () => {
+      playHoverSound();
+      speak('Sign up navigation link');
+    });
+
+    contentSections.forEach((section) => {
+      const title = section.querySelector('.section-title').textContent.trim();
+      
+      section.addEventListener('focus', () => {
+        playHoverSound();
+        speak(`Section: ${title}`);
+      });
+    });
+
+    // Feedback Form Handling
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackStatus = document.getElementById('feedbackStatus');
+
+    feedbackForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('feedbackName').value;
+      const email = document.getElementById('feedbackEmail').value;
+      const message = document.getElementById('feedbackMessage').value;
+
+      // Show loading state
+      feedbackStatus.textContent = 'Submitting your feedback...';
+      feedbackStatus.className = 'feedback-message';
+      feedbackStatus.style.display = 'block';
+      
+      try {
+        const response = await fetch('/api/feedback/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message
+          })
+        });
+
+        if (response.ok) {
+          feedbackStatus.textContent = 'Thank you for your feedback! We appreciate your input and will review it shortly.';
+          feedbackStatus.className = 'feedback-message success';
+          speak('Feedback submitted successfully. Thank you for your input.');
+          
+          // Reset form
+          feedbackForm.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (error) {
+        feedbackStatus.textContent = 'Sorry, there was an error submitting your feedback. Please try again later.';
+        feedbackStatus.className = 'feedback-message error';
+        speak('Error submitting feedback. Please try again.');
+      }
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        feedbackStatus.style.display = 'none';
+      }, 5000);
+    });
+
+    // Add focus events for form fields
+    document.getElementById('feedbackName').addEventListener('focus', () => {
+      speak('Name input field');
+    });
+
+    document.getElementById('feedbackEmail').addEventListener('focus', () => {
+      speak('Email input field');
+    });
+
+    document.getElementById('feedbackMessage').addEventListener('focus', () => {
+      speak('Message text area');
+    });
+
+    document.querySelector('.submit-btn').addEventListener('focus', () => {
+      speak('Submit feedback button');
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        speak('Welcome to VisionAid about page. Learn about our AI-powered assistive mobility tool for visually impaired individuals. This page contains our mission, project statement, key features, outcomes, technology stack, and a feedback form. Use Tab key to navigate through sections.');
+      }, 500);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionAid - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Dark Theme (Default) */
+      --navy: #021033;
+      --deep-navy: #041032;
+      --accent: #1e7aff;
+      --accent-hover: #0b55d6;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --glass: rgba(255, 255, 255, 0.03);
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.75);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --bg-primary: #001433;
+      --bg-secondary: #021033;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    /* Light Theme */
+    html.light-theme {
+      --navy: #f5f7fa;
+      --deep-navy: #eef2f7;
+      --accent: #1e7aff;
+      --accent-hover: #0b55d6;
+      --card-bg: rgba(30, 122, 255, 0.04);
+      --glass: rgba(30, 122, 255, 0.02);
+      --white: #ffffff;
+      --muted: rgba(0, 0, 0, 0.7);
+      --text-primary: #1a1a1a;
+      --text-secondary: rgba(0, 0, 0, 0.75);
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f7fa;
+      --border-color: rgba(0, 0, 0, 0.08);
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(2, 16, 51, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 40px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.light-theme header {
+      background: rgba(245, 247, 250, 0.95);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 15px;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      background: var(--card-bg);
+    }
+
+    nav a:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.3);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    html.light-theme nav a:focus-visible {
+      outline: 3px solid rgba(30, 122, 255, 0.3);
+    }
+
+    /* User Info Section */
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--success));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.3);
+      outline-offset: 3px;
+    }
+
+    .theme-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main container */
+    .main-container {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 82px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 340px;
+      background: linear-gradient(180deg, rgba(3, 22, 56, 0.98) 0%, rgba(2, 16, 49, 0.98) 100%);
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      box-shadow: inset -24px 0 40px rgba(0, 0, 0, 0.4);
+      transition: background 0.3s ease;
+    }
+
+    html.light-theme .sidebar {
+      background: linear-gradient(180deg, #f5f7fa 0%, #eef2f7 100%);
+      box-shadow: inset -24px 0 40px rgba(0, 0, 0, 0.02);
+    }
+
+    .sidebar-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+      padding: 18px 22px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(10, 50, 150, 0.25);
+      border: none;
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(10, 50, 150, 0.35);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.3);
+      outline-offset: 3px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.success {
+      background: linear-gradient(180deg, var(--success) 0%, var(--success-hover) 100%);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn.success:hover:not(:disabled) {
+      box-shadow: 0 14px 35px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Hero section */
+    .hero {
+      flex: 1;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background-attachment: fixed;
+      transition: background-color 0.3s ease;
+      background: url('/static/images/home1.jpeg') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 20%;
+      width: 800px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(30, 150, 255, 0.4), rgba(10, 100, 200, 0.2) 40%, transparent 70%);
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: wave 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 15%;
+      right: 15%;
+      width: 700px;
+      height: 350px;
+      background: radial-gradient(ellipse at center, rgba(0, 180, 255, 0.35), rgba(0, 120, 200, 0.15) 45%, transparent 70%);
+      filter: blur(90px);
+      opacity: 0.5;
+      animation: wave 10s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    @keyframes wave {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-30px) scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* User Welcome Section */
+    .user-welcome {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .welcome-text {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .user-email {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Microphone button */
+    .mic-btn {
+      position: fixed;
+      right: 40px;
+      bottom: 40px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #1e7aff, #125fd1);
+      box-shadow: 0 12px 35px rgba(17, 94, 209, 0.35);
+      cursor: pointer;
+      border: none;
+      z-index: 50;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mic-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 40px rgba(17, 94, 209, 0.45);
+    }
+
+    .mic-btn:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.4);
+      outline-offset: 4px;
+    }
+
+    .mic-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+    }
+
+    /* Camera preview */
+    #cameraPreview {
+      position: fixed;
+      left: 30px;
+      bottom: 30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      background: #000;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #cameraPreview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    #videoPreview {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 100px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      display: none;
+    }
+
+    #fileName {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .detection-status {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .detection-status.processing {
+      display: block;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .detection-status.complete {
+      display: block;
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Detection History Panel */
+    .history-panel {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .history-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .history-count {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--accent);
+      color: white;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .history-item {
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--glass);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      background: var(--card-bg);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .history-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .history-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .history-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+      flex: 1;
+      margin-right: 8px;
+    }
+
+    .history-item-time {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .history-item-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .history-action-btn {
+      flex: 1;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--glass);
+      color: var(--text-primary);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .history-action-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .history-action-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .clear-history-btn {
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .clear-history-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border-color: #ef4444;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+      }
+
+      .header-controls {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        gap: 8px;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+
+      .user-info {
+        padding: 6px 12px;
+      }
+
+      .user-name {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .main-container {
+        flex-direction: column;
+        padding-top: 120px;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 24px 20px;
+        box-shadow: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .sidebar-controls {
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 16px 18px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 40px 24px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .mic-btn {
+        width: 60px;
+        height: 60px;
+        right: 24px;
+        bottom: 24px;
+      }
+
+      #cameraPreview {
+        left: 24px;
+        bottom: 24px;
+      }
+    }
+
+    :focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.3);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with theme toggle -->
+  <header role="banner">
+    <div class="header-container">
+      <div class="logo">
+        <img src="/static/images/VisionAid.jpg" alt="VisionAid Logo" style="height:58px; width:auto;" />
+      </div>
+
+      <div class="header-controls">
+        <!-- Navigation -->
+        <nav role="navigation" aria-label="Main navigation">
+          <a href="/" id="navHome">HOME</a>
+          <a href="/services/" id="navServices">SERVICES</a>
+          <a href="/about/" id="navAbout">ABOUT</a>
+        </nav>
+
+        <!-- Dynamic User Info Section -->
+        <div class="user-info" id="userInfo">
+          <div class="user-avatar" id="userAvatar">
+            {% if user.avatar_initial %}
+              {{ user.avatar_initial }}
+            {% else %}
+              U
+            {% endif %}
+          </div>
+          <div class="user-name" id="userName">
+            {% if user.display_name %}
+              {{ user.display_name }}
+            {% else %}
+              Guest User
+            {% endif %}
+          </div>
+          <form method="POST" action="/api/auth/logout/" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn" id="logoutBtn">LOGOUT</button>
+          </form>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main container -->
+  <div class="main-container">
+    <!-- Left sidebar with controls -->
+    <aside class="sidebar" role="complementary" aria-label="Video controls">
+      <!-- Dynamic Welcome Section -->
+      <div class="user-welcome">
+        <div class="welcome-text" id="welcomeText">
+          Welcome back, {% if user.display_name %}{{ user.display_name }}{% else %}Guest User{% endif %}!
+        </div>
+        <div class="user-email" id="userEmail">
+          {% if user.email %}{{ user.email }}{% else %}guest@example.com{% endif %}
+        </div>
+      </div>
+
+      <div class="sidebar-controls" role="group" aria-label="Primary actions">
+        <!-- Upload Video Button -->
+        <label class="btn" id="uploadBtn" tabindex="0" role="button" aria-label="Upload video file">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <path d="M12 3v10" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 6l-4-3-4 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>UPLOAD VIDEO</span>
+          <input id="fileInput" type="file" accept="video/*" aria-label="Choose video file to upload"/>
+        </label>
+
+        <!-- Detect Objects Button -->
+        <button class="btn primary" id="detectBtn" aria-pressed="false" tabindex="0">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 12l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>DETECT</span>
+        </button>
+
+        <!-- Download Button (Hidden initially) -->
+        <button class="btn success" id="downloadBtn" style="display: none;" aria-label="Download detected video">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <path d="M12 3v13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 13v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 10l5 5 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>DOWNLOAD</span>
+        </button>
+
+        <!-- Turn On Camera Button -->
+        <button class="btn secondary" id="cameraBtn" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <rect x="3" y="6" width="18" height="12" rx="2" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.8"/>
+          </svg>
+          <span>TURN ON CAMERA</span>
+        </button>
+      </div>
+
+      <!-- Video Preview -->
+      <video id="videoPreview" controls></video>
+      
+      <!-- File Name Display -->
+      <div id="fileName"></div>
+
+      <!-- Detection Status -->
+      <div class="detection-status" id="detectionStatus"></div>
+
+      <!-- Detection History Panel -->
+      <div class="history-panel">
+        <div class="history-header">
+          <div class="history-title">Detection History</div>
+          <div class="history-count" id="historyCount">0</div>
+        </div>
+        <div id="historyList">
+          <div class="history-empty">
+            No detection history yet. Upload and detect your first video!
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 16px;">
+          <button class="clear-history-btn" id="clearHistoryBtn" style="display: none;">
+            Clear All History
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hero section -->
+    <main class="hero" role="main">
+      <div class="hero-content">
+        <h1 id="heroTitle">Welcome to VisionAid<br/>Dashboard</h1>
+        <p id="heroDescription">Experience technology through your ears — upload videos, enable camera detection, and interact effortlessly with voice commands.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating microphone button -->
+  <button class="mic-btn" id="micBtn" aria-pressed="false" aria-label="Toggle voice commands">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="white"/>
+      <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M12 17v4M8 21h8" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Camera preview -->
+  <div id="cameraPreview" aria-hidden="true">
+    <video id="videoElement" autoplay playsinline muted></video>
+  </div>
+
+  <!-- ARIA live region for announcements -->
+  <div id="ariaLive" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <script>
+    // ==================== DEBUG USER DATA ====================
+    console.log('=== DEBUG USER DATA ===');
+    console.log('Django template user data:', {
+        username: "{{ user.username }}",
+        display_name: "{{ user.display_name }}", 
+        email: "{{ user.email }}",
+        avatar_initial: "{{ user.avatar_initial }}",
+        is_authenticated: "{{ user.is_authenticated }}"
+    });
+
+    // Check sessionStorage
+    const sessionUser = sessionStorage.getItem('visionaid-user');
+    console.log('Session storage user:', sessionUser ? JSON.parse(sessionUser) : 'No session user');
+
+    // Check if user is authenticated via Django
+    const djangoAuthenticated = "{{ user.is_authenticated }}" === "True";
+    console.log('Django authenticated:', djangoAuthenticated);
+
+    // ==================== USER DATA FROM DJANGO ====================
+    const djangoUserData = {
+        username: "{{ user.username|default:'Guest User' }}",
+        display_name: "{{ user.display_name|default:'Guest User' }}", 
+        email: "{{ user.email|default:'guest@example.com' }}",
+        avatar_initial: "{{ user.avatar_initial|default:'G' }}",
+        is_authenticated: djangoAuthenticated
+    };
+
+    console.log('Processed djangoUserData:', djangoUserData);
+
+    // ==================== USER MANAGEMENT ====================
+    class UserManager {
+      constructor() {
+        this.currentUser = this.loadUser();
+        this.init();
+      }
+
+      loadUser() {
+        // Use Django template data first
+        if (djangoUserData.is_authenticated && djangoUserData.username !== 'Guest User') {
+          return {
+            name: djangoUserData.display_name,
+            email: djangoUserData.email,
+            isGuest: false,
+            avatar: djangoUserData.avatar_initial
+          };
+        }
+        
+        // Fallback to sessionStorage
+        try {
+          const saved = window.sessionStorage.getItem('visionaid-user');
+          if (saved) {
+            const sessionUser = JSON.parse(saved);
+            if (sessionUser.name && sessionUser.name !== 'Guest User') {
+              return sessionUser;
+            }
+          }
+        } catch (error) {
+          console.error('Error loading user from sessionStorage:', error);
+        }
+        
+        // Default guest user
+        return this.getDefaultUser();
+      }
+
+      getDefaultUser() {
+        return {
+          name: 'Guest User',
+          email: 'guest@example.com',
+          isGuest: true,
+          avatar: 'G'
+        };
+      }
+
+      updateUI() {
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const welcomeText = document.getElementById('welcomeText');
+        const userEmail = document.getElementById('userEmail');
+
+        if (userName) userName.textContent = this.currentUser.name;
+        if (userAvatar) userAvatar.textContent = this.currentUser.avatar;
+        if (welcomeText) welcomeText.textContent = `Welcome back, ${this.currentUser.name}!`;
+        if (userEmail) userEmail.textContent = this.currentUser.email;
+
+        console.log('UI updated with user:', this.currentUser);
+      }
+
+      init() {
+        this.updateUI();
+      }
+    }
+
+    const userManager = new UserManager();
+
+    // ==================== THEME MANAGER ====================
+    class ThemeManager {
+      constructor() {
+        this.storageKey = 'visionaid-theme';
+        this.darkClass = 'dark-theme';
+        this.lightClass = 'light-theme';
+        this.init();
+      }
+
+      init() {
+        const savedTheme = this.getTheme();
+        this.setTheme(savedTheme);
+        this.setupToggle();
+      }
+
+      getTheme() {
+        const saved = window.sessionStorage.getItem(this.storageKey);
+        if (saved) return saved;
+        
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'dark';
+      }
+
+      setTheme(theme) {
+        const html = document.documentElement;
+        
+        if (theme === 'light') {
+          html.classList.add(this.lightClass);
+          html.classList.remove(this.darkClass);
+        } else {
+          html.classList.add(this.darkClass);
+          html.classList.remove(this.lightClass);
+        }
+        
+        window.sessionStorage.setItem(this.storageKey, theme);
+        this.updateToggleButton(theme);
+      }
+
+      setupToggle() {
+        const toggle = document.getElementById('themeToggle');
+        toggle.addEventListener('click', () => this.toggleTheme());
+        toggle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.toggleTheme();
+          }
+        });
+      }
+
+      toggleTheme() {
+        const current = this.getTheme();
+        const newTheme = current === 'dark' ? 'light' : 'dark';
+        this.setTheme(newTheme);
+        this.announce(newTheme === 'dark' ? 'Dark theme activated' : 'Light theme activated');
+      }
+
+      updateToggleButton(theme) {
+        const icon = document.getElementById('themeIcon');
+        const label = document.getElementById('themeLabel');
+        
+        if (theme === 'light') {
+          icon.textContent = '☀️';
+          label.textContent = 'Dark';
+        } else {
+          icon.textContent = '🌙';
+          label.textContent = 'Light';
+        }
+      }
+
+      announce(message) {
+        const ariaLive = document.getElementById('ariaLive');
+        if (ariaLive) ariaLive.textContent = message;
+      }
+    }
+
+    const themeManager = new ThemeManager();
+
+    // ==================== SPEECH & ACCESSIBILITY ====================
+    const speak = (text) => {
+      if (!text) return;
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      
+      if (synth.speaking) synth.cancel();
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      synth.speak(utterance);
+      
+      const ariaLive = document.getElementById('ariaLive');
+      if (ariaLive) ariaLive.textContent = text;
+    };
+
+    // ==================== DETECTION HISTORY MANAGER ====================
+    class DetectionHistory {
+      constructor() {
+        this.storageKey = 'visionaid-detection-history';
+        this.history = this.loadHistory();
+        this.renderHistory();
+      }
+
+      loadHistory() {
+        try {
+          const data = window.sessionStorage.getItem(this.storageKey);
+          return data ? JSON.parse(data) : [];
+        } catch (error) {
+          console.error('Error loading history:', error);
+          return [];
+        }
+      }
+
+      saveHistory() {
+        try {
+          window.sessionStorage.setItem(this.storageKey, JSON.stringify(this.history));
+        } catch (error) {
+          console.error('Error saving history:', error);
+        }
+      }
+
+      addDetection(fileName, videoBlob, objectsDetected = ['Person', 'Car', 'Tree']) {
+        const detection = {
+          id: Date.now().toString(),
+          fileName: fileName,
+          date: new Date().toISOString(),
+          objectsDetected: objectsDetected,
+          videoUrl: URL.createObjectURL(videoBlob)
+        };
+        
+        this.history.unshift(detection);
+        this.saveHistory();
+        this.renderHistory();
+        return detection;
+      }
+
+      getHistory() {
+        return this.history;
+      }
+
+      deleteDetection(id) {
+        this.history = this.history.filter(item => item.id !== id);
+        this.saveHistory();
+        this.renderHistory();
+      }
+
+      clearAll() {
+        this.history = [];
+        window.sessionStorage.removeItem(this.storageKey);
+        this.renderHistory();
+      }
+
+      renderHistory() {
+        const historyList = document.getElementById('historyList');
+        const historyCount = document.getElementById('historyCount');
+        const clearBtn = document.getElementById('clearHistoryBtn');
+
+        historyCount.textContent = this.history.length;
+
+        if (this.history.length === 0) {
+          historyList.innerHTML = '<div class="history-empty">No detection history yet. Upload and detect your first video!</div>';
+          clearBtn.style.display = 'none';
+          return;
+        }
+
+        clearBtn.style.display = 'block';
+
+        const historyHTML = this.history.map(item => {
+          const date = new Date(item.date);
+          const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+          
+          return `
+            <div class="history-item" data-id="${item.id}" tabindex="0" role="article" aria-label="Detection from ${formattedDate}">
+              <div class="history-item-header">
+                <div class="history-item-name" title="${item.fileName}">${item.fileName}</div>
+                <div class="history-item-time">${formattedDate}</div>
+              </div>
+              <div class="history-item-actions">
+                <button class="history-action-btn download" data-id="${item.id}" aria-label="Download ${item.fileName}">
+                  Download
+                </button>
+                <button class="history-action-btn delete" data-id="${item.id}" aria-label="Delete ${item.fileName}">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        historyList.innerHTML = historyHTML;
+        this.attachHistoryListeners();
+      }
+
+      attachHistoryListeners() {
+        // Download buttons
+        document.querySelectorAll('.history-action-btn.download').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            this.downloadDetection(id);
+          });
+        });
+
+        // Delete buttons
+        document.querySelectorAll('.history-action-btn.delete').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            this.deleteDetection(id);
+            speak('Detection deleted from history');
+          });
+        });
+
+        // Card click for details
+        document.querySelectorAll('.history-item').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-id');
+            const item = this.history.find(h => h.id === id);
+            if (item) {
+              speak(`Detection from ${new Date(item.date).toLocaleDateString()}. File name: ${item.fileName}. Objects detected: ${item.objectsDetected.join(', ')}`);
+            }
+          });
+
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+      }
+
+      downloadDetection(id) {
+        const item = this.history.find(h => h.id === id);
+        
+        if (!item) {
+          speak('Unable to find this detection in history.');
+          return;
+        }
+
+        const a = document.createElement('a');
+        a.href = item.videoUrl;
+        a.download = `detected_${item.fileName}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        speak(`Downloading ${item.fileName}`);
+      }
+    }
+
+    const detectionHistory = new DetectionHistory();
+
+    // DOM Elements
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const detectBtn = document.getElementById('detectBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const cameraBtn = document.getElementById('cameraBtn');
+    const micBtn = document.getElementById('micBtn');
+    const cameraPreview = document.getElementById('cameraPreview');
+    const videoElement = document.getElementById('videoElement');
+    const videoPreview = document.getElementById('videoPreview');
+    const detectionStatus = document.getElementById('detectionStatus');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const navHome = document.getElementById('navHome');
+    const navServices = document.getElementById('navServices');
+    const navAbout = document.getElementById('navAbout');
+
+    // Variables for detection
+    let cameraStream = null;
+    let detectedVideoBlob = null;
+    let uploadedFileName = '';
+
+    // Play click sound function
+    function playClickSound() {
+      const clickSound = new Audio('/static/sounds/click.mp3');
+      clickSound.play().catch(err => console.log('Audio play failed:', err));
+    }
+
+    // Clear History Button
+    clearHistoryBtn.addEventListener('click', () => {
+      playClickSound();
+      if (confirm('Are you sure you want to clear all detection history?')) {
+        detectionHistory.clearAll();
+        speak('All detection history has been cleared.');
+      }
+    });
+
+    // Upload button functionality
+    uploadBtn.addEventListener('click', () => {
+      playClickSound();
+      fileInput.click();
+      speak('Opening file chooser. Please select a video to upload.');
+    });
+
+    uploadBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        playClickSound();
+        fileInput.click();
+        speak('Opening file chooser. Please select a video to upload.');
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        const file = e.target.files[0];
+        uploadedFileName = file.name;
+        speak(`Video file selected: ${uploadedFileName}`);
+        
+        // Show preview
+        const fileURL = URL.createObjectURL(file);
+        videoPreview.src = fileURL;
+        videoPreview.style.display = 'block';
+        videoPreview.load();
+        
+        // Display file name
+        const fileNameDiv = document.getElementById('fileName');
+        fileNameDiv.textContent = `Selected: ${uploadedFileName}`;
+        
+        // Reset detection state
+        downloadBtn.style.display = 'none';
+        detectionStatus.className = 'detection-status';
+        detectionStatus.textContent = '';
+        detectedVideoBlob = null;
+      }
+    });
+
+    // Detect button functionality
+    detectBtn.addEventListener('click', () => {
+      playClickSound();
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        speak('Please upload a video first.');
+        return;
+      }
+
+      detectVideo(fileInput.files[0]);
+    });
+
+    function detectVideo(videoFile) {
+      speak('Starting object detection. Please wait.');
+      
+      // Show processing status
+      detectionStatus.className = 'detection-status processing';
+      detectionStatus.textContent = '🔄 Processing video for object detection...';
+      
+      detectBtn.disabled = true;
+      downloadBtn.style.display = 'none';
+
+      // Simulate detection process (replace with actual ML detection)
+      setTimeout(() => {
+        // In real implementation, this would be your ML model output
+        const detectedObjects = ['Person', 'Car', 'Tree', 'Building', 'Dog'];
+        detectedVideoBlob = videoFile;
+        
+        // Add to history
+        detectionHistory.addDetection(uploadedFileName, detectedVideoBlob, detectedObjects);
+        
+        // Show completion status
+        detectionStatus.className = 'detection-status complete';
+        detectionStatus.textContent = `✓ Detection complete! Objects identified: ${detectedObjects.join(', ')}`;
+        
+        // Show download button
+        downloadBtn.style.display = 'flex';
+        detectBtn.disabled = false;
+        
+        speak(`Object detection completed successfully. Detected objects include: ${detectedObjects.join(', ')}. Download button is now available. The detection has been added to your history.`);
+      }, 3000);
+    }
+
+    // Download button functionality
+    downloadBtn.addEventListener('click', () => {
+      playClickSound();
+      
+      if (!detectedVideoBlob) {
+        speak('No detected video available for download.');
+        return;
+      }
+
+      const url = URL.createObjectURL(detectedVideoBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `detected_${uploadedFileName}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      speak('Downloading detected video with object annotations.');
+    });
+
+    // Camera functionality
+    async function startCamera() {
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: 640, height: 480 },
+          audio: false
+        });
+        
+        videoElement.srcObject = cameraStream;
+        cameraPreview.style.display = 'block';
+        cameraBtn.setAttribute('aria-pressed', 'true');
+        cameraBtn.querySelector('span').textContent = 'TURN OFF CAMERA';
+        
+        speak('Camera turned on successfully. Camera preview is now visible.');
+      } catch (error) {
+        console.error('Camera access error:', error);
+        speak('Unable to access camera. Please allow camera permission in your browser settings.');
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      
+      videoElement.srcObject = null;
+      cameraPreview.style.display = 'none';
+      cameraBtn.setAttribute('aria-pressed', 'false');
+      cameraBtn.querySelector('span').textContent = 'TURN ON CAMERA';
+      
+      speak('Camera turned off.');
+    }
+
+    cameraBtn.addEventListener('click', () => {
+      playClickSound();
+      if (cameraStream) {
+        stopCamera();
+      } else {
+        startCamera();
+      }
+    });
+
+    // Voice recognition functionality
+    let recognizing = false;
+    let recognition = null;
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        recognizing = true;
+        micBtn.setAttribute('aria-pressed', 'true');
+        micBtn.classList.add('active');
+        speak('Voice commands activated. I am listening. Please speak now.');
+      };
+
+      recognition.onresult = (event) => {
+        const command = event.results[0][0].transcript.trim().toLowerCase();
+        const confidence = event.results[0][0].confidence;
+        console.log('Voice command:', command);
+        console.log('Confidence:', confidence);
+        
+        speak(`I heard: ${command}`);
+        
+        setTimeout(() => {
+          handleVoiceCommand(command);
+        }, 1500);
+      };
+
+      recognition.onerror = (event) => {
+        console.error('Speech recognition error:', event.error);
+        
+        if (event.error === 'no-speech') {
+          speak('I did not hear anything. Please try again.');
+        } else if (event.error === 'audio-capture') {
+          speak('Microphone not detected. Please check your microphone.');
+        } else if (event.error === 'not-allowed') {
+          speak('Microphone permission denied. Please allow microphone access.');
+        } else {
+          speak('Sorry, I could not understand. Please try again.');
+        }
+      };
+
+      recognition.onend = () => {
+        recognizing = false;
+        micBtn.setAttribute('aria-pressed', 'false');
+        micBtn.classList.remove('active');
+      };
+    }
+
+    function toggleVoiceRecognition() {
+      if (!recognition) {
+        speak('Voice recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge for voice commands.');
+        return;
+      }
+
+      if (recognizing) {
+        recognition.stop();
+        speak('Voice commands stopped.');
+      } else {
+        recognition.start();
+      }
+    }
+
+    function handleVoiceCommand(command) {
+      if (command.includes('upload') || command.includes('choose file') || command.includes('select video') || command.includes('upload video')) {
+        speak('Opening file chooser to upload video.');
+        setTimeout(() => {
+          fileInput.click();
+        }, 1000);
+      } else if (command.includes('detect') || command.includes('start detection') || command.includes('detect objects')) {
+        if (fileInput.files && fileInput.files.length > 0) {
+          speak('Starting object detection.');
+          setTimeout(() => {
+            detectBtn.click();
+          }, 1000);
+        } else {
+          speak('Please upload a video first before detection.');
+        }
+      } else if (command.includes('download') || command.includes('download video') || command.includes('save video')) {
+        if (detectedVideoBlob) {
+          speak('Downloading detected video.');
+          setTimeout(() => {
+            downloadBtn.click();
+          }, 1000);
+        } else {
+          speak('No detected video available. Please run detection first.');
+        }
+      } else if (command.includes('show history') || command.includes('view history') || command.includes('detection history')) {
+        const historyCount = detectionHistory.getHistory().length;
+        if (historyCount === 0) {
+          speak('No detection history available. Upload and detect a video to create history.');
+        } else {
+          speak(`You have ${historyCount} detection${historyCount > 1 ? 's' : ''} in your history.`);
+        }
+      } else if (command.includes('clear history') || command.includes('delete history') || command.includes('remove history')) {
+        if (detectionHistory.getHistory().length > 0) {
+          speak('Clearing detection history.');
+          setTimeout(() => {
+            clearHistoryBtn.click();
+          }, 1000);
+        } else {
+          speak('History is already empty.');
+        }
+      } else if (command.includes('turn off camera') || command.includes('stop camera') || command.includes('close camera')) {
+        if (cameraStream) {
+          speak('Turning off camera.');
+          setTimeout(() => {
+            stopCamera();
+          }, 1000);
+        } else {
+          speak('Camera is already off.');
+        }
+      } else if (command.includes('camera') || command.includes('turn on camera') || command.includes('start camera') || command.includes('open camera')) {
+        if (!cameraStream) {
+          speak('Turning on camera.');
+          setTimeout(() => {
+            startCamera();
+          }, 1000);
+        } else {
+          speak('Camera is already on.');
+        }
+      } else if (command.includes('go to home') || command.includes('home page') || command === 'home') {
+        speak('Already on home page.');
+      } else if (command.includes('go to about') || command.includes('about page') || command === 'about') {
+        speak('Navigating to about page.');
+        setTimeout(() => {
+          window.location.href = '/about/';
+        }, 1500);
+      } else if (command.includes('go to services') || command.includes('services page') || command === 'services' || command === 'service') {
+        speak('Navigating to services page.');
+        setTimeout(() => {
+          window.location.href = '/services/';
+        }, 1500);
+      } else if (command.includes('logout') || command.includes('sign out') || command.includes('log out')) {
+        speak('Logging out.');
+        setTimeout(() => {
+          logoutBtn.click();
+        }, 1000);
+      } else if (command.includes('help') || command.includes('what can you do') || command.includes('commands')) {
+        speak('You can say: upload video, detect objects, download video, turn on camera, turn off camera, show history, clear history, go to about, go to services, logout. You can also use keyboard shortcuts: Press M for voice commands, U for upload, D for detect, C for camera, H for history.');
+      } else {
+        speak("Sorry, I didn't understand that command. Say help to hear available commands.");
+      }
+    }
+
+    micBtn.addEventListener('click', () => {
+      playClickSound();
+      toggleVoiceRecognition();
+    });
+
+    // Navigation click handlers
+    navHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      playClickSound();
+      speak('Already on home page.');
+    });
+
+    navAbout.addEventListener('click', (e) => {
+      e.preventDefault();
+      playClickSound();
+      speak('Going to about page.');
+      setTimeout(() => {
+        window.location.href = '/about/';
+      }, 1000);
+    });
+
+    navServices.addEventListener('click', (e) => {
+      e.preventDefault();
+      playClickSound();
+      speak('Going to services page.');
+      setTimeout(() => {
+        window.location.href = '/services/';
+      }, 1000);
+    });
+
+    // Welcome message on page load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const historyCount = detectionHistory.getHistory().length;
+        const historyMsg = historyCount > 0 ? ` You have ${historyCount} detection${historyCount > 1 ? 's' : ''} in your history.` : '';
+        const userName = userManager.currentUser.name;
+        speak(`Welcome to VisionAid Dashboard, ${userName}. You have entered the home page. Press the microphone button or press M key to activate voice commands. You can upload videos, detect objects, and download the results.${historyMsg} Say help to hear all available commands.`);
+      }, 500);
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      if (cameraStream) {
+        stopCamera();
+      }
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    });
+  </script>
+</body>
+</html>
